@@ -1,0 +1,188 @@
+/* Global styles */
+
+/* Footer: keep above fixed background layers */
+/* Make sure the page background doesn't "flash" white at bottom */
+html,
+body {
+  background: #0b0710;
+}
+
+.siteFooter {
+  position: relative;
+  z-index: 50;         /* stronger than anything */
+  isolation: isolate;  /* ✅ prevents blend/mix effects from affecting it */
+  padding: 46px 0 34px;
+  color: rgba(255, 255, 255, 0.86);
+  overflow: hidden;
+
+  background: radial-gradient(
+      1200px 520px at 20% 0%,
+      rgba(240, 185, 70, 0.12),
+      rgba(0, 0, 0, 0)
+    ),
+    radial-gradient(
+      900px 420px at 80% 40%,
+      rgba(135, 70, 255, 0.14),
+      rgba(0, 0, 0, 0)
+    ),
+    linear-gradient(180deg, rgba(10, 6, 14, 0.2), rgba(10, 6, 14, 0.94));
+
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Keep these as they are */
+.siteFooter__bg,
+.siteFooter__grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.siteFooter__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.9;
+  filter: blur(0px);
+  /* subtle animated-looking layered glow */
+  background: radial-gradient(
+      650px 260px at 18% 40%,
+      rgba(240, 185, 70, 0.18),
+      rgba(0, 0, 0, 0)
+    ),
+    radial-gradient(
+      700px 300px at 70% 65%,
+      rgba(120, 80, 255, 0.18),
+      rgba(0, 0, 0, 0)
+    );
+}
+
+.siteFooter__grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  background-size: 260px 260px;
+}
+
+/* Inner layout */
+.siteFooter__inner {
+  display: grid;
+  grid-template-columns: 1.1fr 1.4fr;
+  gap: 26px;
+  align-items: start;
+  position: relative;
+}
+
+/* Left */
+.siteFooter__brandRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.siteFooter__logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+}
+
+.siteFooter__brand {
+  font-weight: 900;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.siteFooter__tagline {
+  margin-top: 4px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.45;
+}
+
+/* Right */
+.siteFooter__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+
+.siteFooter__links a {
+  text-decoration: none;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.74);
+  padding: 8px 10px;
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: transform 180ms ease, background 180ms ease, border 180ms ease,
+    color 180ms ease;
+}
+
+.siteFooter__links a:hover {
+  transform: translateY(-2px);
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(240, 185, 70, 0.08);
+  border: 1px solid rgba(240, 185, 70, 0.22);
+}
+
+/* Bottom row */
+.siteFooter__bottomRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  justify-content: flex-end;
+  align-items: center;
+
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.siteFooter__copy {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.siteFooter__meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.siteFooter__meta .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(240, 185, 70, 0.9);
+  box-shadow: 0 0 0 6px rgba(240, 185, 70, 0.12);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .siteFooter__inner {
+    grid-template-columns: 1fr;
+  }
+  .siteFooter__links {
+    justify-content: flex-start;
+  }
+  .siteFooter__bottomRow {
+    justify-content: flex-start;
+  }
+}

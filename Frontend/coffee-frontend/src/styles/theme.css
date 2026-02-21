@@ -1,0 +1,39 @@
+:root {
+  --font-serif: ui-serif, Georgia, "Times New Roman", Times, serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+
+  --cream-50: #f6f2ec;
+  --cream-100: #f1ebe2;
+
+  --brown-900: #2a1a12;
+  --brown-800: #503528;
+  --brown-700: #6b4634;
+
+  --gold-600: #d2a22c;
+  --gold-500: #e0b23a;
+
+  --text: rgba(42, 26, 18, 0.85);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background: var(--cream-50);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+}
+
+.container {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 0 22px;
+}

@@ -1,0 +1,568 @@
+/* =========================
+   HOME PAGE: LAYERED BACKGROUND
+   ========================= */
+.homePage {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #070504;
+}
+
+/* ✅ Push fixed background layers BEHIND everything */
+.homeBg {
+  position: fixed;
+  inset: 0;
+  z-index: -3; /* was 0 */
+  pointer-events: none;
+  /* ...keep your existing gradients... */
+}
+
+.homeVignette {
+  position: fixed;
+  inset: 0;
+  z-index: -2; /* was 1 */
+  pointer-events: none;
+  /* ...keep existing... */
+}
+
+.homeNoise {
+  position: fixed;
+  inset: 0;
+  z-index: -1; /* was 2 */
+  pointer-events: none;
+  /* ...keep existing... */
+}
+
+/* ✅ content stays above */
+.homePage > section {
+  position: relative;
+  z-index: 1; /* was 3 */
+}
+
+
+.hero {
+  position: relative;
+  min-height: 80vh;
+  background-image: url("/hero-coffee.jpg");
+  background-size: cover;
+  background-position: center;
+  border-bottom-left-radius: 26px;
+  border-bottom-right-radius: 26px;
+  overflow: hidden;
+}
+
+/* ✅ corner is now a real element so GSAP can animate it */
+.hero__corner {
+  position: absolute;
+  inset: 0;
+  background: url("/corner.png") no-repeat;
+  background-position: left 40px top 40px;
+  background-size: 260px auto;
+  opacity: 0.22;
+  filter: blur(0.2px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    rgba(24, 14, 8, 0.82) 0%,
+    rgba(24, 14, 8, 0.58) 48%,
+    rgba(24, 14, 8, 0.1) 100%
+  );
+}
+
+.hero__grid {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 44px;
+  min-height: 80vh;
+}
+
+.hero__content {
+  padding: 0px 0;
+  flex: 0 0 680px;
+  max-width: 760px;
+  min-width: 0;
+  margin-left: 0;
+}
+
+.hero__visual {
+  padding: 60px 0;
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  overflow: visible;
+}
+
+.hero__visual .coffeeScene {
+  transform: translate(6vw, 10px);
+}
+
+.hero__badge {
+  color: rgba(255, 220, 120, 0.9);
+  font-weight: 700;
+  letter-spacing: 3px;
+  font-size: 13px;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.hero__title {
+  font-family: var(--font-serif);
+  color: #f7f1e9;
+  font-size: clamp(40px, 4.4vw, 70px);
+  line-height: 1.02;
+  margin: 8px 0 14px;
+  letter-spacing: -0.8px;
+}
+
+.hero__title span {
+  color: var(--gold-500);
+}
+
+.hero__subtitle {
+  color: rgba(247, 241, 233, 0.78);
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 620px;
+}
+
+.hero__actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 999px;
+  padding: 14px 18px;
+  text-decoration: none;
+  font-weight: 800;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn--gold {
+  background: var(--gold-600);
+  color: #24140d;
+  box-shadow: 0 18px 40px rgba(20, 10, 6, 0.35);
+}
+
+.btn--ghost {
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ===== STATS ===== */
+.stats {
+  position: relative;
+  overflow: hidden;
+  background: var(--brown-800);
+  padding: 70px 0;
+}
+
+.stats::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/stats-bg.jpg");
+  background-size: cover;
+  background-position: top center;
+  background-repeat: no-repeat;
+  opacity: 0.28;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 35%, transparent 85%);
+  mask-image: linear-gradient(to bottom, black 0%, black 35%, transparent 85%);
+}
+
+.stats::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 10, 6, 0.45);
+  z-index: 1;
+}
+
+.stats .container {
+  position: relative;
+  z-index: 2;
+}
+
+.stats__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+  text-align: center;
+}
+
+.stat__value {
+  font-family: var(--font-serif);
+  font-size: 86px;
+  color: var(--gold-600);
+  line-height: 1;
+}
+
+.stat__label {
+  margin-top: 10px;
+  letter-spacing: 2px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.45);
+  font-weight: 700;
+}
+
+.about,
+.coffeeTitle {
+  padding: 85px 0;
+  background: var(--cream-50);
+}
+
+.kicker {
+  letter-spacing: 4px;
+  color: var(--gold-600);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.h2 {
+  font-family: var(--font-serif);
+  color: var(--brown-900);
+  font-size: 62px;
+  line-height: 1.03;
+  margin: 14px 0;
+  letter-spacing: -0.6px;
+}
+
+.p {
+  max-width: 820px;
+  font-size: 18px;
+  line-height: 1.7;
+  color: rgba(42, 26, 18, 0.7);
+}
+
+/* ===== ABOUT CLOUD BACKGROUND (behind text) ===== */
+.about--clouds {
+  position: relative;
+  overflow: hidden;
+}
+
+/* cloud layer */
+.aboutCloudBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* NO DIMMING: just a very light wash */
+.about--clouds::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    rgba(250, 246, 240, 0.15),
+    rgba(250, 246, 240, 0.05)
+  );
+}
+
+/* ensure text is above background */
+.about--clouds .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Clouds (bright like original) */
+.aboutCloudBg .cloud {
+  position: absolute;
+
+  background-image: url("/sea.png");
+  background-size: cover;
+  background-position: center;
+
+  -webkit-mask-image: url("/cloud2.png");
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+
+  mask-image: url("/cloud2.png");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+
+  opacity: 1;
+  filter: none;
+
+  /* Keep CSS animation as a base motion; GSAP adds parallax on scroll */
+  animation: floatCloudWide 55s linear infinite;
+  will-change: transform;
+}
+
+/* positions + sizes + speeds */
+.aboutCloudBg .cloud-a {
+  top: 6%;
+  left: -35%;
+  width: 560px;
+  height: 340px;
+  animation-duration: 46s;
+}
+
+.aboutCloudBg .cloud-b {
+  top: 14%;
+  left: -70%;
+  width: 420px;
+  height: 260px;
+  animation-duration: 64s;
+  opacity: 0.7;
+  filter: blur(0.4px);
+}
+
+.aboutCloudBg .cloud-c {
+  top: 32%;
+  left: -45%;
+  width: 620px;
+  height: 380px;
+  animation-duration: 54s;
+  opacity: 0.95;
+}
+
+.aboutCloudBg .cloud-d {
+  top: 46%;
+  left: -80%;
+  width: 460px;
+  height: 280px;
+  animation-duration: 78s;
+  opacity: 0.55;
+  filter: blur(0.9px);
+}
+
+.aboutCloudBg .cloud-e {
+  top: 58%;
+  left: -55%;
+  width: 540px;
+  height: 330px;
+  animation-duration: 60s;
+  opacity: 0.85;
+}
+
+.aboutCloudBg .cloud-f {
+  top: 72%;
+  left: -75%;
+  width: 380px;
+  height: 240px;
+  animation-duration: 86s;
+  opacity: 0.5;
+  filter: blur(1.2px);
+}
+
+.aboutCloudBg .cloud-g {
+  top: 22%;
+  left: -85%;
+  width: 520px;
+  height: 320px;
+  animation-duration: 72s;
+  opacity: 0.55;
+  filter: blur(1px);
+}
+
+.aboutCloudBg .cloud-h {
+  top: 78%;
+  left: -60%;
+  width: 600px;
+  height: 360px;
+  animation-duration: 58s;
+  opacity: 0.65;
+  filter: blur(0.8px);
+}
+
+@keyframes floatCloudWide {
+  from {
+    transform: translate3d(-20vw, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(140vw, -6vh, 0) scale(1.05);
+  }
+}
+
+/* ===== CTA ===== */
+.cta {
+  padding: 65px 0;
+  background: var(--cream-50);
+}
+
+.ctaCard {
+  border-radius: 24px;
+  overflow: hidden;
+  background: url("/cta-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  padding: 56px;
+  color: white;
+  position: relative;
+}
+
+.ctaCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 12, 8, 0.55);
+  z-index: 1;
+}
+
+.ctaCard__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 22px;
+}
+
+.ctaCard h3 {
+  font-family: var(--font-serif);
+  font-size: 52px;
+  margin: 0 0 12px;
+}
+
+.ctaCard p {
+  max-width: 650px;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.7;
+  margin: 0 0 22px;
+}
+
+/* ===== CONTACT ===== */
+.contact {
+  padding: 75px 0;
+  background: var(--cream-50);
+}
+
+.contactCard {
+  border-radius: 26px;
+  padding: 60px;
+  background: var(--cream-100);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  text-align: center;
+}
+
+.contactActions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.btn--brown {
+  background: var(--brown-800);
+  color: white;
+}
+
+.btn--ghost2 {
+  border: 2px solid rgba(42, 26, 18, 0.22);
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.contactMeta {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 22px;
+  color: rgba(42, 26, 18, 0.6);
+  font-weight: 700;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .hero__overlay {
+    background: rgba(24, 14, 8, 0.84);
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .hero__grid {
+    min-height: auto;
+    padding: 40px 0 34px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+
+  .hero__title {
+    font-size: clamp(36px, 9vw, 52px);
+    line-height: 1.06;
+    margin: 10px 0 12px;
+  }
+
+  .hero__subtitle {
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 100%;
+  }
+
+  .hero__corner {
+    background-position: left 18px top 18px;
+    background-size: 180px auto;
+    opacity: 0.16;
+  }
+
+  .hero__visual {
+    display: none;
+  }
+
+  .stats__grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .h2 {
+    font-size: 44px;
+  }
+
+  .ctaCard {
+    padding: 34px;
+  }
+
+  .ctaCard h3 {
+    font-size: 40px;
+  }
+
+  .ctaCard__content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .contactCard {
+    padding: 34px;
+  }
+
+  .aboutCloudBg .cloud {
+    opacity: 0.7;
+    animation-duration: 80s;
+    filter: blur(0.6px);
+  }
+}
